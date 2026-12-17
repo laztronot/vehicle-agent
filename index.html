@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Agent — Gizlilik Politikası / Privacy Policy</title>
+  <meta name="description" content="Vehicle Agent mobil uygulaması için resmi Gizlilik Politikası (Türkçe & English)." />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --accent-soft: #ddf4ff;
+      --badge-green-bg: #dafbe1;
+      --badge-green-text: #116329;
+      --shadow: 0 2px 12px rgba(31, 35, 40, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --surface-alt: #1f2630;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+        --accent-soft: rgba(56, 139, 253, 0.15);
+        --badge-green-bg: rgba(46, 160, 67, 0.18);
+        --badge-green-text: #56d364;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 18px 56px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .lang-bar {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.green {
+      background: var(--badge-green-bg);
+      color: var(--badge-green-text);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    section.policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    section.policy-card.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .lang-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .contact-box p {
+      margin: 4px 0;
+    }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      header.hero,
+      section.policy-card {
+        padding: 20px;
+      }
+
+      .app-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 class="app-title">Vehicle Agent</h1>
+          <p class="subtitle">Gizlilik Politikası / Privacy Policy</p>
+        </div>
+        <div class="lang-bar" role="group" aria-label="Dil Seçimi / Language Selection">
+          <button class="lang-btn active" data-lang="all" type="button">Tümü / Both</button>
+          <button class="lang-btn" data-lang="tr" type="button">Türkçe</button>
+          <button class="lang-btn" data-lang="en" type="button">English</button>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <span class="badge green">Kişisel Veri Toplanmaz / No Personal Data Collected</span>
+        <span class="badge">Platform: Google Play</span>
+        <span class="badge">Yürürlük / Effective: 17.12.2026</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- TÜRKÇE BÖLÜM -->
+      <section id="tr" class="policy-card" lang="tr">
+        <div class="section-header">
+          <h2>Gizlilik Politikası</h2>
+          <span class="lang-tag">Türkçe</span>
+        </div>
+
+        <p>
+          Bu Gizlilik Politikası, bağımsız geliştirici <strong>Yasin Emre Çepni</strong> tarafından sunulan
+          <strong>Vehicle Agent</strong> mobil uygulamasının (Google Play) kullanıcı gizliliğine ve verilerine nasıl
+          yaklaştığını açıklar. Uygulamayı kullanarak bu politikada belirtilen esasları kabul etmiş olursunuz.
+        </p>
+
+        <h3>1. Kamera ve Galeri Erişimi</h3>
+        <p>
+          Uygulamamız, kullanıcıların araç fotoğraflarını çekebilmesi veya cihaz galerisinden mevcut bir görseli
+          seçebilmesi için kamera ve depolama/medya izinlerini kullanır. Bu izinler yalnızca kullanıcının talebi
+          doğrultusunda ve <strong>yalnızca araç analiz işlevi için anlık olarak</strong> kullanılır; arka planda
+          izinsiz erişim yapılmaz.
+        </p>
+
+        <h3>2. Yapay Zeka ve Veri İşleme (Google Gemini™ API)</h3>
+        <p>
+          Analiz edilmek üzere yüklenen veya çekilen araç görselleri, araç marka, model ve teknik özelliklerinin tespiti
+          amacıyla şifreli bağlantı (HTTPS/TLS) üzerinden <strong>Google Gemini™ API</strong> servislerine iletilir.
+        </p>
+        <ul>
+          <li>Görselleriniz üçüncü taraflara satılmaz, kiralanmaz veya pazarlama/reklam amacıyla kullanılmaz.</li>
+          <li>Görseller geliştiriciye ait harici bir sunucuda veya veritabanında kalıcı olarak saklanmaz.</li>
+          <li>
+            Google hizmetlerinin veri işleme esasları hakkında daha fazla bilgi için
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>
+            sayfasını inceleyebilirsiniz.
+          </li>
+        </ul>
+
+        <h3>3. Kişisel Veriler ve Yerel Depolama</h3>
+        <p>
+          <strong>Vehicle Agent</strong> uygulaması; ad, soyad, e-posta adresi, telefon numarası veya konum gibi
+          kişisel tanımlayıcı verileri <strong>toplamaz ve saklamaz</strong>.
+        </p>
+        <ul>
+          <li>Uygulama içinde hesap oluşturma veya oturum açma zorunluluğu yoktur.</li>
+          <li>Taranan araç geçmişi yalnızca cihazınızın yerel hafızasında tutulur ve dışa aktarılmaz.</li>
+          <li>Uygulama verilerini cihaz ayarlarından temizlediğinizde veya uygulamayı kaldırdığınızda yerel geçmiş kalıcı olarak silinir.</li>
+        </ul>
+
+        <h3>4. Çocukların Gizliliği</h3>
+        <p>
+          Uygulamamız 13 yaşın altındaki çocuklara yönelik değildir ve bilerek çocuklardan herhangi bir kişisel veri
+          toplamaz.
+        </p>
+
+        <h3>5. Politika Değişiklikleri</h3>
+        <p>
+          Bu Gizlilik Politikası gerektiğinde güncellenebilir. Güncellemeler bu sayfa üzerinden yayımlandığı tarihten
+          itibaren geçerli olur.
+        </p>
+
+        <h3>6. İletişim</h3>
+        <p>Gizlilik politikası veya uygulama ile ilgili her türlü soru için geliştirici ile doğrudan iletişime geçebilirsiniz:</p>
+        <div class="contact-box">
+          <p><strong>Geliştirici:</strong> Yasin Emre Çepni</p>
+          <p><strong>E-posta:</strong> <a href="mailto:yasin@cepnihome.com.tr">yasin@cepnihome.com.tr</a></p>
+          <p><strong>Son Güncelleme:</strong> 17 Aralık 2026</p>
+        </div>
+      </section>
+
+      <!-- ENGLISH SECTION -->
+      <section id="en" class="policy-card" lang="en">
+        <div class="section-header">
+          <h2>Privacy Policy</h2>
+          <span class="lang-tag">English</span>
+        </div>
+
+        <p>
+          This Privacy Policy explains how the <strong>Vehicle Agent</strong> mobile application (distributed on Google
+          Play), developed by individual developer <strong>Yasin Emre Çepni</strong>, handles user privacy and data.
+          By using the application, you agree to the practices described in this policy.
+        </p>
+
+        <h3>1. Camera and Photo Gallery Access</h3>
+        <p>
+          Our application requests camera and storage/media permissions so users can capture photos of vehicles or
+          select existing photos from their device gallery. These permissions are used strictly upon user action and
+          <strong>solely on a real-time basis for vehicle analysis</strong>. The app never accesses your camera or
+          gallery in the background.
+        </p>
+
+        <h3>2. Artificial Intelligence &amp; Data Processing (Google Gemini™ API)</h3>
+        <p>
+          Vehicle images captured or uploaded for analysis are transmitted over an encrypted connection (HTTPS/TLS) to
+          <strong>Google Gemini™ API</strong> services in order to identify the vehicle's make, model, and technical
+          specifications.
+        </p>
+        <ul>
+          <li>Your images are never sold, rented, or used for marketing or advertising purposes.</li>
+          <li>Uploaded images are not permanently stored on any developer-owned server or database.</li>
+          <li>
+            For more information on how Google processes data under its services, please review the
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+          </li>
+        </ul>
+
+        <h3>3. Personal Data and Local Storage</h3>
+        <p>
+          <strong>Vehicle Agent</strong> does <strong>not collect, store, or share</strong> personally identifiable
+          information (PII) such as your name, surname, email address, phone number, or precise location.
+        </p>
+        <ul>
+          <li>No user registration or account login is required to use the application.</li>
+          <li>Your scanned vehicle history is stored exclusively in your device's local storage.</li>
+          <li>Clearing the app's data in device settings or uninstalling the application permanently removes your local scan history.</li>
+        </ul>
+
+        <h3>4. Children's Privacy</h3>
+        <p>
+          Our application is not directed at children under the age of 13, and we do not knowingly collect any personal
+          information from children.
+        </p>
+
+        <h3>5. Changes to This Privacy Policy</h3>
+        <p>
+          This Privacy Policy may be updated from time to time. Any changes will take effect immediately upon being
+          posted on this page with an updated revision date.
+        </p>
+
+        <h3>6. Contact Us</h3>
+        <p>If you have any questions or concerns regarding this Privacy Policy, please contact the developer:</p>
+        <div class="contact-box">
+          <p><strong>Developer:</strong> Yasin Emre Çepni</p>
+          <p><strong>Email:</strong> <a href="mailto:yasin@cepnihome.com.tr">yasin@cepnihome.com.tr</a></p>
+          <p><strong>Last Updated:</strong> December 17, 2026</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Yasin Emre Çepni &middot; Vehicle Agent
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.lang-btn');
+      const trSection = document.getElementById('tr');
+      const enSection = document.getElementById('en');
+
+      function setLanguage(mode) {
+        buttons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === mode);
+        });
+        trSection.classList.toggle('hidden', mode === 'en');
+        enSection.classList.toggle('hidden', mode === 'tr');
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      });
+    })();
+  </script>
+</body>
+</html>
