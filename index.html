@@ -3,425 +3,1042 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vehicle Agent — Privacy Policy / Gizlilik Politikası</title>
-  <meta name="description" content="Official Privacy Policy for the Vehicle Agent mobile app (English &amp; Türkçe)." />
+  <title>Vehicle Agent — Intelligent Vehicle Spec Assistant</title>
+  <meta name="description" content="Vehicle Agent: Intelligent Vehicle Spec Assistant powered by Gemini AI. Instant make, model, year, trim &amp; technical specs from a single photo." />
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
-      --bg: #f6f8fa;
-      --surface: #ffffff;
-      --surface-alt: #f0f4f8;
-      --text: #1f2328;
-      --muted: #59636e;
-      --border: #d0d7de;
-      --accent: #0969da;
-      --accent-soft: #ddf4ff;
-      --badge-green-bg: #dafbe1;
-      --badge-green-text: #116329;
-      --shadow: 0 2px 12px rgba(31, 35, 40, 0.06);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --surface: #161b22;
-        --surface-alt: #1f2630;
-        --text: #e6edf3;
-        --muted: #8b949e;
-        --border: #30363d;
-        --accent: #58a6ff;
-        --accent-soft: rgba(56, 139, 253, 0.15);
-        --badge-green-bg: rgba(46, 160, 67, 0.18);
-        --badge-green-text: #56d364;
-        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      }
+      --bg: #0f172a;
+      --bg-elevated: #162033;
+      --card: #1e293b;
+      --card-hover: #243247;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --orange: #f97316;
+      --orange-hover: #ea580c;
+      --orange-soft: rgba(249, 115, 22, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+      --radius: 16px;
+      --max-w: 1140px;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.11), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(249, 115, 22, 0.12), transparent 36%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 32px 18px 56px;
-    }
-
-    header.hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .app-title {
-      margin: 0;
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .lang-bar {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .lang-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .badge.green {
-      background: var(--badge-green-bg);
-      color: var(--badge-green-text);
-    }
-
-    main {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    section.policy-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    section.policy-card.hidden {
-      display: none;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header h2 {
-      margin: 0;
-      font-size: 1.4rem;
-    }
-
-    .lang-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    h3 {
-      margin: 22px 0 8px;
-      font-size: 1.08rem;
-      color: var(--text);
-    }
-
-    p {
-      margin: 0 0 12px;
-      color: var(--text);
-    }
-
-    ul {
-      margin: 0 0 14px;
-      padding-left: 20px;
-    }
-
-    li {
-      margin-bottom: 8px;
+      overflow-x: hidden;
     }
 
     a {
-      color: var(--accent);
+      color: inherit;
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    .contact-box {
-      margin-top: 16px;
-      padding: 16px 18px;
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--orange), #fb923c);
+      color: #0f172a;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sky);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
       border: 1px solid var(--border);
-    }
-
-    .contact-box p {
-      margin: 4px 0;
-    }
-
-    footer {
-      margin-top: 26px;
-      text-align: center;
+      color: var(--text);
       font-size: 0.85rem;
-      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
-    @media (max-width: 600px) {
-      header.hero,
-      section.policy-card {
-        padding: 20px;
+    .lang-toggle:hover {
+      border-color: var(--sky);
+      background: var(--card-hover);
+    }
+
+    .lang-toggle span.lang-pill {
+      color: var(--sky);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--sky);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--sky), #93c5fd 45%, var(--orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-tagline {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .hero-sub {
+      margin: 0 0 30px;
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      max-width: 560px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-hover));
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.34);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(249, 115, 22, 0.45);
+    }
+
+    .play-btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .play-btn-small {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.92;
+    }
+
+    .play-btn-main {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--sky);
+      background: var(--card-hover);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--sky);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Phone Mockup */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 326px;
+      border-radius: 38px;
+      padding: 12px;
+      background: linear-gradient(160deg, #334155, #0f172a 60%, #1e293b);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: var(--shadow), 0 0 60px rgba(56, 189, 248, 0.12);
+    }
+
+    .phone-screen {
+      border-radius: 28px;
+      background: #0b1220;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+      padding: 14px;
+    }
+
+    .phone-notch {
+      width: 90px;
+      height: 18px;
+      margin: 0 auto 12px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .scan-viewport {
+      position: relative;
+      border-radius: 18px;
+      padding: 16px 14px 14px;
+      background:
+        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.96) 72%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--orange);
+      border-style: solid;
+    }
+    .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+    .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+    .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+    .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+    .scan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.18);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .car-preview {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 4px;
+    }
+
+    .scan-line {
+      height: 2px;
+      margin: 6px 8px 0;
+      background: linear-gradient(90deg, transparent, var(--sky), var(--orange), transparent);
+      border-radius: 999px;
+    }
+
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+    }
+
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .result-sub {
+      font-size: 0.76rem;
+      color: var(--sky);
+    }
+
+    .confidence-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--sky);
+      white-space: nowrap;
+    }
+
+    .spec-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .spec-mini {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .spec-mini small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .spec-mini strong {
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 44px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .feature-icon.orange {
+      background: var(--orange-soft);
+      color: var(--orange);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+    }
+
+    .feature-icon.sky {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* How It Works */
+    .steps-wrap {
+      background: rgba(30, 41, 59, 0.45);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, var(--sky), #0284c7);
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: color 0.18s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--sky);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
       }
 
-      .app-title {
-        font-size: 1.5rem;
+      .hero {
+        padding: 48px 0 60px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="hero-top">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14v-5l-2.5-5.5a2 2 0 0 0-1.8-1.2H9.3a2 2 0 0 0-1.8 1.2L5 12v5Z"/>
+            <circle cx="7.5" cy="17" r="1.5"/>
+            <circle cx="16.5" cy="17" r="1.5"/>
+          </svg>
+        </span>
+        <span>Vehicle Agent</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#how-it-works" data-i18n="navHow">How It Works</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">
+          <span class="lang-pill" id="langBadge">EN</span>
+          <span>/</span>
+          <span id="langAlt">TR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <h1 class="app-title">Vehicle Agent</h1>
-          <p class="subtitle">Privacy Policy / Gizlilik Politikası</p>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Powered by Gemini AI &middot; Android</span>
+          </div>
+
+          <h1>
+            Vehicle Agent:<br />
+            <span class="accent" data-i18n="heroTagline">Intelligent Vehicle Spec Assistant</span>
+          </h1>
+
+          <p class="hero-tagline" data-i18n="heroHeadline">
+            Point your camera at any car. Unlock full specs in seconds.
+          </p>
+
+          <p class="hero-sub" data-i18n="heroSub">
+            Identify make, model, year, trim, horsepower, engine architecture, transmission, and fuel economy from a single photo — and keep your discoveries saved privately in your Personal Garage.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#" class="play-btn" aria-label="Download on Google Play">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.3a1.4 1.4 0 0 0-.6 1.2v17a1.4 1.4 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1Zm12.7 12.7-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1-.1-.1Zm-.8.8-3.3-3.3-9.3 9.3c.4.4 1 .4 1.7 0l10.9-6Zm0-7.6L4.6 2.2c-.7-.4-1.3-.3-1.7 0l9.3 9.3 3.3-3.3Z"/>
+              </svg>
+              <span class="play-btn-text">
+                <span class="play-btn-small" data-i18n="playSmall">Get it on</span>
+                <span class="play-btn-main" data-i18n="playMain">Download on Google Play</span>
+              </span>
+            </a>
+
+            <a href="#how-it-works" class="secondary-btn" data-i18n="heroSecondary">
+              See How It Works &rarr;
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong data-i18n="stat1Title">Gemini Vision</strong>
+              <span data-i18n="stat1Sub">Instant make, model &amp; trim</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat2Title">Local Garage</strong>
+              <span data-i18n="stat2Sub">No account or cloud tracking</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="stat3Title">Framing Grid</strong>
+              <span data-i18n="stat3Sub">Precision camera alignment</span>
+            </div>
+          </div>
         </div>
-        <div class="lang-bar" role="group" aria-label="Language Selection / Dil Seçimi">
-          <button class="lang-btn active" data-lang="all" type="button">Both / Tümü</button>
-          <button class="lang-btn" data-lang="en" type="button">English</button>
-          <button class="lang-btn" data-lang="tr" type="button">Türkçe</button>
+
+        <!-- Phone Mockup Placeholder -->
+        <div class="phone-stage">
+          <div class="phone-frame" aria-label="Vehicle Agent app preview">
+            <div class="phone-screen">
+              <div class="phone-notch" aria-hidden="true"></div>
+
+              <div class="scan-viewport">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+
+                <div class="scan-badge" data-i18n="mockBadge">AI FRAMING GRID ACTIVE</div>
+
+                <div class="car-preview" aria-hidden="true">
+                  <svg width="210" height="86" viewBox="0 0 220 90" fill="none">
+                    <path d="M22 58 L38 35 C43 28 52 24 64 24 L132 24 C146 24 158 30 168 39 L194 44 C202 46 206 51 206 58 L206 64 L188 64 M154 64 L68 64 M34 64 L18 64 L18 58 Z" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M58 38 L70 28 L128 28 L148 38 Z" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="1.6"/>
+                    <circle cx="51" cy="64" r="14" fill="#0f172a" stroke="#f97316" stroke-width="3"/>
+                    <circle cx="51" cy="64" r="5" fill="#38bdf8"/>
+                    <circle cx="171" cy="64" r="14" fill="#0f172a" stroke="#f97316" stroke-width="3"/>
+                    <circle cx="171" cy="64" r="5" fill="#38bdf8"/>
+                  </svg>
+                </div>
+
+                <div class="scan-line" aria-hidden="true"></div>
+              </div>
+
+              <div class="result-card">
+                <div class="result-head">
+                  <div>
+                    <p class="result-title">2024 Sportback GT</p>
+                    <span class="result-sub" data-i18n="mockSub">Detected via Gemini AI</span>
+                  </div>
+                  <span class="confidence-pill" data-i18n="mockMatch">98.4% Match</span>
+                </div>
+
+                <div class="spec-mini-grid">
+                  <div class="spec-mini">
+                    <small data-i18n="mockPowerLabel">Horsepower</small>
+                    <strong>340 HP</strong>
+                  </div>
+                  <div class="spec-mini">
+                    <small data-i18n="mockEngineLabel">Engine</small>
+                    <strong>2.0L Turbo I4</strong>
+                  </div>
+                  <div class="spec-mini">
+                    <small data-i18n="mockTransLabel">Transmission</small>
+                    <strong data-i18n="mockTransVal">8-Speed Auto</strong>
+                  </div>
+                  <div class="spec-mini">
+                    <small data-i18n="mockFuelLabel">Fuel Economy</small>
+                    <strong>6.8 L / 100km</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="meta-row">
-        <span class="badge green">No Personal Data Collected / Kişisel Veri Toplanmaz</span>
-        <span class="badge">Platform: Google Play</span>
-        <span class="badge">Effective / Yürürlük: 17.12.2026</span>
+    <!-- Features Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="featKicker">Built for Car Enthusiasts &amp; Buyers</span>
+          <h2 data-i18n="featTitle">Everything You Need in One Scan</h2>
+          <p data-i18n="featDesc">
+            From instant visual recognition to deep technical sheets, Vehicle Agent turns your phone into an intelligent automotive analyst.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon orange" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 4.2L18 9l-4.1 1.8L12 15l-1.9-4.2L6 9l4.1-1.8L12 3z"/>
+                <path d="M5 17l.9 2L8 20l-2.1 1L5 23l-.9-2L2 20l2.1-1L5 17z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f1Title">AI Visual Analysis</h3>
+            <p data-i18n="f1Desc">
+              Instant make, model, production year, and trim detection powered by Google Gemini AI from a single snapshot.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon sky" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 14l4-4"/>
+                <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f2Title">Detailed Technical Specs</h3>
+            <p data-i18n="f2Desc">
+              Access clean technical breakdowns including horsepower (HP), engine configuration, transmission type, and fuel economy.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon sky" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-5 9 5v11a1 1 0 0 1-1 1h-3v-7H7v7H4a1 1 0 0 1-1-1V9z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f3Title">Personal Garage</h3>
+            <p data-i18n="f3Desc">
+              Save, organize, and revisit your scanned vehicles locally on your device — no sign-up or external tracking required.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon orange" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+                <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+                <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+                <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+                <rect x="8" y="8" width="8" height="8" rx="1"/>
+              </svg>
+            </div>
+            <h3 data-i18n="f4Title">Framing Grid Camera</h3>
+            <p data-i18n="f4Desc">
+              Built-in alignment overlay helps frame the vehicle cleanly so the AI reads body lines, badges, and proportions accurately.
+            </p>
+          </article>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <!-- ENGLISH SECTION -->
-      <section id="en" class="policy-card" lang="en">
-        <div class="section-header">
-          <h2>Privacy Policy</h2>
-          <span class="lang-tag">English</span>
+    <!-- How It Works -->
+    <section id="how-it-works" class="section steps-wrap">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="howKicker">Simple 3-Step Workflow</span>
+          <h2 data-i18n="howTitle">How It Works</h2>
+          <p data-i18n="howDesc">
+            Zero clutter, no complex forms — identify any vehicle in just three steps.
+          </p>
         </div>
 
-        <p>
-          This Privacy Policy explains how the <strong>Vehicle Agent</strong> mobile application (distributed on Google
-          Play), developed by individual developer <strong>Yasin Emre Çepni</strong>, handles user privacy and data.
-          By using the application, you agree to the practices described in this policy.
-        </p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="s1Title">Capture or Upload</h3>
+            <p data-i18n="s1Desc">
+              Frame a vehicle using the built-in alignment grid camera or choose an existing photo from your gallery.
+            </p>
+          </div>
 
-        <h3>1. Camera and Photo Gallery Access</h3>
-        <p>
-          Our application requests camera and storage/media permissions so users can capture photos of vehicles or
-          select existing photos from their device gallery. These permissions are used strictly upon user action and
-          <strong>solely on a real-time basis for vehicle analysis</strong>. The app never accesses your camera or
-          gallery in the background.
-        </p>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="s2Title">AI Analysis</h3>
+            <p data-i18n="s2Desc">
+              Vehicle Agent securely sends the image to Gemini AI to recognize the exact make, model, generation, and trim.
+            </p>
+          </div>
 
-        <h3>2. Artificial Intelligence &amp; Data Processing (Google Gemini™ API)</h3>
-        <p>
-          Vehicle images captured or uploaded for analysis are transmitted over an encrypted connection (HTTPS/TLS) to
-          <strong>Google Gemini™ API</strong> services in order to identify the vehicle's make, model, and technical
-          specifications.
-        </p>
-        <ul>
-          <li>Your images are never sold, rented, or used for marketing or advertising purposes.</li>
-          <li>Uploaded images are not permanently stored on any developer-owned server or database.</li>
-          <li>
-            For more information on how Google processes data under its services, please review the
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
-          </li>
-        </ul>
-
-        <h3>3. Personal Data and Local Storage</h3>
-        <p>
-          <strong>Vehicle Agent</strong> does <strong>not collect, store, or share</strong> personally identifiable
-          information (PII) such as your name, surname, email address, phone number, or precise location.
-        </p>
-        <ul>
-          <li>No user registration or account login is required to use the application.</li>
-          <li>Your scanned vehicle history is stored exclusively in your device's local storage.</li>
-          <li>Clearing the app's data in device settings or uninstalling the application permanently removes your local scan history.</li>
-        </ul>
-
-        <h3>4. Children's Privacy</h3>
-        <p>
-          Our application is not directed at children under the age of 13, and we do not knowingly collect any personal
-          information from children.
-        </p>
-
-        <h3>5. Changes to This Privacy Policy</h3>
-        <p>
-          This Privacy Policy may be updated from time to time. Any changes will take effect immediately upon being
-          posted on this page with an updated revision date.
-        </p>
-
-        <h3>6. Contact Us</h3>
-        <p>If you have any questions or concerns regarding this Privacy Policy, please contact the developer:</p>
-        <div class="contact-box">
-          <p><strong>Developer:</strong> Yasin Emre Çepni</p>
-          <p><strong>Email:</strong> <a href="mailto:yasin@cepnihome.com.tr">yasin@cepnihome.com.tr</a></p>
-          <p><strong>Last Updated:</strong> December 17, 2026</p>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="s3Title">View Specs &amp; Save</h3>
+            <p data-i18n="s3Desc">
+              Inspect HP, engine, transmission, and fuel consumption details, then store the vehicle in your local Personal Garage.
+            </p>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <!-- TÜRKÇE BÖLÜM -->
-      <section id="tr" class="policy-card" lang="tr">
-        <div class="section-header">
-          <h2>Gizlilik Politikası</h2>
-          <span class="lang-tag">Türkçe</span>
-        </div>
-
-        <p>
-          Bu Gizlilik Politikası, bağımsız geliştirici <strong>Yasin Emre Çepni</strong> tarafından sunulan
-          <strong>Vehicle Agent</strong> mobil uygulamasının (Google Play) kullanıcı gizliliğine ve verilerine nasıl
-          yaklaştığını açıklar. Uygulamayı kullanarak bu politikada belirtilen esasları kabul etmiş olursunuz.
-        </p>
-
-        <h3>1. Kamera ve Galeri Erişimi</h3>
-        <p>
-          Uygulamamız, kullanıcıların araç fotoğraflarını çekebilmesi veya cihaz galerisinden mevcut bir görseli
-          seçebilmesi için kamera ve depolama/medya izinlerini kullanır. Bu izinler yalnızca kullanıcının talebi
-          doğrultusunda ve <strong>yalnızca araç analiz işlevi için anlık olarak</strong> kullanılır; arka planda
-          izinsiz erişim yapılmaz.
-        </p>
-
-        <h3>2. Yapay Zeka ve Veri İşleme (Google Gemini™ API)</h3>
-        <p>
-          Analiz edilmek üzere yüklenen veya çekilen araç görselleri, araç marka, model ve teknik özelliklerinin tespiti
-          amacıyla şifreli bağlantı (HTTPS/TLS) üzerinden <strong>Google Gemini™ API</strong> servislerine iletilir.
-        </p>
-        <ul>
-          <li>Görselleriniz üçüncü taraflara satılmaz, kiralanmaz veya pazarlama/reklam amacıyla kullanılmaz.</li>
-          <li>Görseller geliştiriciye ait harici bir sunucuda veya veritabanında kalıcı olarak saklanmaz.</li>
-          <li>
-            Google hizmetlerinin veri işleme esasları hakkında daha fazla bilgi için
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>
-            sayfasını inceleyebilirsiniz.
-          </li>
-        </ul>
-
-        <h3>3. Kişisel Veriler ve Yerel Depolama</h3>
-        <p>
-          <strong>Vehicle Agent</strong> uygulaması; ad, soyad, e-posta adresi, telefon numarası veya konum gibi
-          kişisel tanımlayıcı verileri <strong>toplamaz ve saklamaz</strong>.
-        </p>
-        <ul>
-          <li>Uygulama içinde hesap oluşturma veya oturum açma zorunluluğu yoktur.</li>
-          <li>Taranan araç geçmişi yalnızca cihazınızın yerel hafızasında tutulur ve dışa aktarılmaz.</li>
-          <li>Uygulama verilerini cihaz ayarlarından temizlediğinizde veya uygulamayı kaldırdığınızda yerel geçmiş kalıcı olarak silinir.</li>
-        </ul>
-
-        <h3>4. Çocukların Gizliliği</h3>
-        <p>
-          Uygulamamız 13 yaşın altındaki çocuklara yönelik değildir ve bilerek çocuklardan herhangi bir kişisel veri
-          toplamaz.
-        </p>
-
-        <h3>5. Politika Değişiklikleri</h3>
-        <p>
-          Bu Gizlilik Politikası gerektiğinde güncellenebilir. Güncellemeler bu sayfa üzerinden yayımlandığı tarihten
-          itibaren geçerli olur.
-        </p>
-
-        <h3>6. İletişim</h3>
-        <p>Gizlilik politikası veya uygulama ile ilgili her türlü soru için geliştirici ile doğrudan iletişime geçebilirsiniz:</p>
-        <div class="contact-box">
-          <p><strong>Geliştirici:</strong> Yasin Emre Çepni</p>
-          <p><strong>E-posta:</strong> <a href="mailto:yasin@cepnihome.com.tr">yasin@cepnihome.com.tr</a></p>
-          <p><strong>Son Güncelleme:</strong> 17 Aralık 2026</p>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      &copy; 2026 Yasin Emre Çepni &middot; Vehicle Agent
-    </footer>
-  </div>
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footerCopy">Copyright &copy; 2026 Vehicle Agent</span>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a href="mailto:destek@motorscan.app">destek@motorscan.app</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (function () {
-      const buttons = document.querySelectorAll('.lang-btn');
-      const trSection = document.getElementById('tr');
-      const enSection = document.getElementById('en');
+      const translations = {
+        en: {
+          pageTitle: "Vehicle Agent — Intelligent Vehicle Spec Assistant",
+          navFeatures: "Features",
+          navHow: "How It Works",
+          navPrivacy: "Privacy Policy",
+          heroBadge: "Powered by Gemini AI · Android",
+          heroTagline: "Intelligent Vehicle Spec Assistant",
+          heroHeadline: "Point your camera at any car. Unlock full specs in seconds.",
+          heroSub: "Identify make, model, year, trim, horsepower, engine architecture, transmission, and fuel economy from a single photo — and keep your discoveries saved privately in your Personal Garage.",
+          playSmall: "Get it on",
+          playMain: "Download on Google Play",
+          heroSecondary: "See How It Works →",
+          stat1Title: "Gemini Vision",
+          stat1Sub: "Instant make, model & trim",
+          stat2Title: "Local Garage",
+          stat2Sub: "No account or cloud tracking",
+          stat3Title: "Framing Grid",
+          stat3Sub: "Precision camera alignment",
+          mockBadge: "AI FRAMING GRID ACTIVE",
+          mockSub: "Detected via Gemini AI",
+          mockMatch: "98.4% Match",
+          mockPowerLabel: "Horsepower",
+          mockEngineLabel: "Engine",
+          mockTransLabel: "Transmission",
+          mockTransVal: "8-Speed Auto",
+          mockFuelLabel: "Fuel Economy",
+          featKicker: "Built for Car Enthusiasts & Buyers",
+          featTitle: "Everything You Need in One Scan",
+          featDesc: "From instant visual recognition to deep technical sheets, Vehicle Agent turns your phone into an intelligent automotive analyst.",
+          f1Title: "AI Visual Analysis",
+          f1Desc: "Instant make, model, production year, and trim detection powered by Google Gemini AI from a single snapshot.",
+          f2Title: "Detailed Technical Specs",
+          f2Desc: "Access clean technical breakdowns including horsepower (HP), engine configuration, transmission type, and fuel economy.",
+          f3Title: "Personal Garage",
+          f3Desc: "Save, organize, and revisit your scanned vehicles locally on your device — no sign-up or external tracking required.",
+          f4Title: "Framing Grid Camera",
+          f4Desc: "Built-in alignment overlay helps frame the vehicle cleanly so the AI reads body lines, badges, and proportions accurately.",
+          howKicker: "Simple 3-Step Workflow",
+          howTitle: "How It Works",
+          howDesc: "Zero clutter, no complex forms — identify any vehicle in just three steps.",
+          s1Title: "Capture or Upload",
+          s1Desc: "Frame a vehicle using the built-in alignment grid camera or choose an existing photo from your gallery.",
+          s2Title: "AI Analysis",
+          s2Desc: "Vehicle Agent securely sends the image to Gemini AI to recognize the exact make, model, generation, and trim.",
+          s3Title: "View Specs & Save",
+          s3Desc: "Inspect HP, engine, transmission, and fuel consumption details, then store the vehicle in your local Personal Garage.",
+          footerCopy: "Copyright © 2026 Vehicle Agent",
+          footerPrivacy: "Privacy Policy"
+        },
+        tr: {
+          pageTitle: "Vehicle Agent — Cebindeki Akıllı Araç Analisti",
+          navFeatures: "Özellikler",
+          navHow: "Nasıl Çalışır",
+          navPrivacy: "Gizlilik Politikası",
+          heroBadge: "Gemini AI Destekli · Android",
+          heroTagline: "Cebindeki Akıllı Araç Analisti",
+          heroHeadline: "Kameranı araca doğrult. Tüm teknik verileri saniyeler içinde gör.",
+          heroSub: "Tek bir fotoğraftan aracın marka, model, yıl, donanım paketi, beygir gücü, motor, şanzıman ve yakıt tüketimi verilerini öğren; keşfettiğin araçları Kişisel Garajında cihazında güvenle sakla.",
+          playSmall: "Android için",
+          playMain: "Google Play'den İndir",
+          heroSecondary: "Nasıl Çalışır? →",
+          stat1Title: "Gemini Vision",
+          stat1Sub: "Anında marka, model ve paket",
+          stat2Title: "Yerel Garaj",
+          stat2Sub: "Üyelik veya bulut takibi yok",
+          stat3Title: "Kılavuz Izgara",
+          stat3Sub: "Hassas kamera hizalama",
+          mockBadge: "YAPAY ZEKA IZGARASI AKTİF",
+          mockSub: "Gemini AI ile tespit edildi",
+          mockMatch: "%98.4 Eşleşme",
+          mockPowerLabel: "Beygir Gücü",
+          mockEngineLabel: "Motor",
+          mockTransLabel: "Şanzıman",
+          mockTransVal: "8 İleri Otomatik",
+          mockFuelLabel: "Yakıt Tüketimi",
+          featKicker: "Otomobil Tutkunları ve Alıcılar İçin",
+          featTitle: "Tek Taramada İhtiyacın Olan Her Şey",
+          featDesc: "Anlık görsel tanımadan detaylı teknik kartlara kadar Vehicle Agent, telefonunu akıllı bir araç analistine dönüştürür.",
+          f1Title: "Yapay Zeka Görsel Analizi",
+          f1Desc: "Google Gemini AI ile tek bir fotoğraftan anında marka, model, üretim yılı ve donanım paketi tespiti.",
+          f2Title: "Detaylı Teknik Özellikler",
+          f2Desc: "Beygir gücü (HP), motor hacmi/yapısı, şanzıman tipi ve yakıt tüketimi bilgilerine sade bir ekranda ulaş.",
+          f3Title: "Kişisel Garaj",
+          f3Desc: "Taradığın araçları tamamen cihazının yerel hafızasında kaydet ve yönet — hesap açma veya dış takip yok.",
+          f4Title: "Izgaralı Hizalama Kamerası",
+          f4Desc: "Dahili kadraj kılavuzu sayesinde aracı doğru açıyla çek; yapay zeka hatları ve logoları çok daha net okusun.",
+          howKicker: "3 Adımda Hızlı Kullanım",
+          howTitle: "Nasıl Çalışır?",
+          howDesc: "Karmaşık formlar yok — herhangi bir aracı üç basit adımda analiz et.",
+          s1Title: "Çek veya Yükle",
+          s1Desc: "Kılavuz ızgaralı kamerayla aracın fotoğrafını çek veya cihaz galerinden mevcut bir görsel seç.",
+          s2Title: "Yapay Zeka Analizi",
+          s2Desc: "Vehicle Agent görseli güvenli biçimde Gemini AI'ya ileterek marka, model, kasa ve paketi tespit eder.",
+          s3Title: "Özellikleri Gör ve Kaydet",
+          s3Desc: "HP, motor, şanzıman ve yakıt verilerini incele; istersen yerel Kişisel Garajına ekle.",
+          footerCopy: "Copyright © 2026 Vehicle Agent",
+          footerPrivacy: "Gizlilik Politikası"
+        }
+      };
 
-      function setLanguage(mode) {
-        buttons.forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.lang === mode);
+      const toggleBtn = document.getElementById("langToggle");
+      const langBadge = document.getElementById("langBadge");
+      const langAlt = document.getElementById("langAlt");
+
+      let currentLang = "en";
+      try {
+        const saved = localStorage.getItem("vehicleAgentLang");
+        if (saved === "tr" || saved === "en") {
+          currentLang = saved;
+        } else if (navigator.language && navigator.language.toLowerCase().startsWith("tr")) {
+          currentLang = "tr";
+        }
+      } catch (_) {}
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = translations[lang];
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+        langBadge.textContent = lang.toUpperCase();
+        langAlt.textContent = lang === "en" ? "TR" : "EN";
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
         });
-        trSection.classList.toggle('hidden', mode === 'en');
-        enSection.classList.toggle('hidden', mode === 'tr');
+
+        try {
+          localStorage.setItem("vehicleAgentLang", lang);
+        } catch (_) {}
       }
 
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      toggleBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "tr" : "en");
       });
+
+      applyLanguage(currentLang);
     })();
   </script>
 </body>
