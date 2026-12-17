@@ -1,7 +1,7 @@
-# Vehicle Agent — Privacy Policy
+# Vehicle Agent
 
-Official Privacy Policy page (Turkish & English) for the **Vehicle Agent** mobile application on Google Play.
+Official landing page and Privacy Policy for the **Vehicle Agent** Android application, hosted on GitHub Pages.
 
-- **Developer:** Yasin Emre Çepni
-- **Contact:** yasin@cepnihome.com.tr
-- **Published via:** GitHub Pages
+- **Landing Page:** `index.html` — https://laztronot.github.io/vehicle-agent/
+- **Privacy Policy:** `privacy.html` — https://laztronot.github.io/vehicle-agent/privacy.html
+- **Contact:** destek@motorscan.app
