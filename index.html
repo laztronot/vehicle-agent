@@ -6,6 +6,7 @@
   <title>Vehicle Agent — Intelligent Vehicle Spec Assistant</title>
   <meta name="description" content="Vehicle Agent: Intelligent Vehicle Spec Assistant powered by Gemini AI. Instant make, model, year, trim &amp; technical specs from a single photo." />
   <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
       --bg: #0f172a;
@@ -88,14 +89,25 @@
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--orange), #fb923c);
-      color: #0f172a;
-      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      background: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .nav-links {
@@ -155,28 +167,6 @@
       grid-template-columns: 1.12fr 0.88fr;
       align-items: center;
       gap: 48px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--sky-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--sky);
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .eyebrow-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange);
-      box-shadow: 0 0 10px var(--orange);
     }
 
     .hero h1 {
@@ -635,12 +625,8 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 17h14v-5l-2.5-5.5a2 2 0 0 0-1.8-1.2H9.3a2 2 0 0 0-1.8 1.2L5 12v5Z"/>
-            <circle cx="7.5" cy="17" r="1.5"/>
-            <circle cx="16.5" cy="17" r="1.5"/>
-          </svg>
+        <span class="brand-mark">
+          <img src="logo.png" alt="" />
         </span>
         <span>Vehicle Agent</span>
       </a>
@@ -666,11 +652,6 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="heroBadge">Powered by Gemini AI &middot; Android</span>
-          </div>
-
           <h1>
             Vehicle Agent:<br />
             <span class="accent" data-i18n="heroTagline">Intelligent Vehicle Spec Assistant</span>
@@ -710,8 +691,8 @@
               <span data-i18n="stat2Sub">No account or cloud tracking</span>
             </div>
             <div class="stat-item">
-              <strong data-i18n="stat3Title">Framing Grid</strong>
-              <span data-i18n="stat3Sub">Precision camera alignment</span>
+              <strong data-i18n="stat3Title">Head-to-Head</strong>
+              <span data-i18n="stat3Sub">Compare vehicles side-by-side</span>
             </div>
           </div>
         </div>
@@ -831,16 +812,17 @@
           <article class="feature-card">
             <div class="feature-icon orange" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
-                <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
-                <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
-                <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
-                <rect x="8" y="8" width="8" height="8" rx="1"/>
+                <rect x="3" y="4" width="7" height="16" rx="1.5"/>
+                <rect x="14" y="4" width="7" height="16" rx="1.5"/>
+                <path d="M10 9h4"/>
+                <path d="M12 7l2 2-2 2"/>
+                <path d="M14 15h-4"/>
+                <path d="M12 13l-2 2 2 2"/>
               </svg>
             </div>
-            <h3 data-i18n="f4Title">Framing Grid Camera</h3>
+            <h3 data-i18n="f4Title">Compare Vehicles Side-by-Side</h3>
             <p data-i18n="f4Desc">
-              Built-in alignment overlay helps frame the vehicle cleanly so the AI reads body lines, badges, and proportions accurately.
+              Put vehicles head-to-head to compare horsepower, engine specs, transmission, and fuel economy in a single view.
             </p>
           </article>
         </div>
@@ -905,7 +887,6 @@
           navFeatures: "Features",
           navHow: "How It Works",
           navPrivacy: "Privacy Policy",
-          heroBadge: "Powered by Gemini AI · Android",
           heroTagline: "Intelligent Vehicle Spec Assistant",
           heroHeadline: "Point your camera at any car. Unlock full specs in seconds.",
           heroSub: "Identify make, model, year, trim, horsepower, engine architecture, transmission, and fuel economy from a single photo — and keep your discoveries saved privately in your Personal Garage.",
@@ -916,8 +897,8 @@
           stat1Sub: "Instant make, model & trim",
           stat2Title: "Local Garage",
           stat2Sub: "No account or cloud tracking",
-          stat3Title: "Framing Grid",
-          stat3Sub: "Precision camera alignment",
+          stat3Title: "Head-to-Head",
+          stat3Sub: "Compare vehicles side-by-side",
           mockBadge: "AI FRAMING GRID ACTIVE",
           mockSub: "Detected via Gemini AI",
           mockMatch: "98.4% Match",
@@ -935,8 +916,8 @@
           f2Desc: "Access clean technical breakdowns including horsepower (HP), engine configuration, transmission type, and fuel economy.",
           f3Title: "Personal Garage",
           f3Desc: "Save, organize, and revisit your scanned vehicles locally on your device — no sign-up or external tracking required.",
-          f4Title: "Framing Grid Camera",
-          f4Desc: "Built-in alignment overlay helps frame the vehicle cleanly so the AI reads body lines, badges, and proportions accurately.",
+          f4Title: "Compare Vehicles Side-by-Side",
+          f4Desc: "Put vehicles head-to-head to compare horsepower, engine specs, transmission, and fuel economy in a single view.",
           howKicker: "Simple 3-Step Workflow",
           howTitle: "How It Works",
           howDesc: "Zero clutter, no complex forms — identify any vehicle in just three steps.",
@@ -954,7 +935,6 @@
           navFeatures: "Özellikler",
           navHow: "Nasıl Çalışır",
           navPrivacy: "Gizlilik Politikası",
-          heroBadge: "Gemini AI Destekli · Android",
           heroTagline: "Cebindeki Akıllı Araç Analisti",
           heroHeadline: "Kameranı araca doğrult. Tüm teknik verileri saniyeler içinde gör.",
           heroSub: "Tek bir fotoğraftan aracın marka, model, yıl, donanım paketi, beygir gücü, motor, şanzıman ve yakıt tüketimi verilerini öğren; keşfettiğin araçları Kişisel Garajında cihazında güvenle sakla.",
@@ -965,8 +945,8 @@
           stat1Sub: "Anında marka, model ve paket",
           stat2Title: "Yerel Garaj",
           stat2Sub: "Üyelik veya bulut takibi yok",
-          stat3Title: "Kılavuz Izgara",
-          stat3Sub: "Hassas kamera hizalama",
+          stat3Title: "Birebir Kıyasla",
+          stat3Sub: "Araçları yan yana karşılaştır",
           mockBadge: "YAPAY ZEKA IZGARASI AKTİF",
           mockSub: "Gemini AI ile tespit edildi",
           mockMatch: "%98.4 Eşleşme",
@@ -984,8 +964,8 @@
           f2Desc: "Beygir gücü (HP), motor hacmi/yapısı, şanzıman tipi ve yakıt tüketimi bilgilerine sade bir ekranda ulaş.",
           f3Title: "Kişisel Garaj",
           f3Desc: "Taradığın araçları tamamen cihazının yerel hafızasında kaydet ve yönet — hesap açma veya dış takip yok.",
-          f4Title: "Izgaralı Hizalama Kamerası",
-          f4Desc: "Dahili kadraj kılavuzu sayesinde aracı doğru açıyla çek; yapay zeka hatları ve logoları çok daha net okusun.",
+          f4Title: "Araçları Birebir Karşılaştır",
+          f4Desc: "İki aracı yan yana getir; beygir gücü, motor yapısı, şanzıman ve yakıt tüketimi farklarını tek ekranda netleştir.",
           howKicker: "3 Adımda Hızlı Kullanım",
           howTitle: "Nasıl Çalışır?",
           howDesc: "Karmaşık formlar yok — herhangi bir aracı üç basit adımda analiz et.",
