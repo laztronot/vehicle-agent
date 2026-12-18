@@ -288,141 +288,95 @@
 
     .phone-frame {
       width: 100%;
-      max-width: 326px;
-      border-radius: 38px;
-      padding: 12px;
+      max-width: 310px;
+      border-radius: 36px;
+      padding: 10px;
       background: linear-gradient(160deg, #334155, #0f172a 60%, #1e293b);
       border: 1px solid rgba(148, 163, 184, 0.28);
-      box-shadow: var(--shadow), 0 0 60px rgba(56, 189, 248, 0.12);
+      box-shadow: var(--shadow), 0 0 60px rgba(56, 189, 248, 0.14);
     }
 
     .phone-screen {
-      border-radius: 28px;
+      border-radius: 26px;
       background: #0b1220;
       border: 1px solid rgba(148, 163, 184, 0.15);
       overflow: hidden;
-      padding: 14px;
     }
 
-    .phone-notch {
-      width: 90px;
-      height: 18px;
-      margin: 0 auto 12px;
-      border-radius: 999px;
-      background: #020617;
-      border: 1px solid rgba(148, 163, 184, 0.12);
+    .phone-shot {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
-    .scan-viewport {
-      position: relative;
-      border-radius: 18px;
-      padding: 16px 14px 14px;
-      background:
-        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.96) 72%);
-      background-size: 36px 36px, 36px 36px, 100% 100%;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      margin-bottom: 12px;
+    /* App Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
     }
 
-    .corner {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--orange);
-      border-style: solid;
-    }
-    .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
-    .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
-    .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
-    .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
-
-    .scan-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(249, 115, 22, 0.18);
-      color: #fdba74;
-      border: 1px solid rgba(249, 115, 22, 0.35);
-      margin-bottom: 10px;
-    }
-
-    .car-preview {
-      display: flex;
-      justify-content: center;
-      padding: 8px 0 4px;
-    }
-
-    .scan-line {
-      height: 2px;
-      margin: 6px 8px 0;
-      background: linear-gradient(90deg, transparent, var(--sky), var(--orange), transparent);
-      border-radius: 999px;
-    }
-
-    .result-card {
+    .showcase-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-    }
-
-    .result-head {
+      border-radius: var(--radius);
+      padding: 22px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 10px;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .result-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      margin: 0;
+    .showcase-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
     }
 
-    .result-sub {
-      font-size: 0.76rem;
-      color: var(--sky);
+    .showcase-phone {
+      border-radius: 22px;
+      padding: 7px;
+      background: linear-gradient(160deg, #334155, #0f172a 65%, #1e293b);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 14px 30px rgba(2, 6, 23, 0.45);
     }
 
-    .confidence-pill {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--sky);
-      white-space: nowrap;
-    }
-
-    .spec-mini-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .spec-mini {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    .spec-mini small {
+    .showcase-phone img {
+      width: 100%;
+      height: auto;
       display: block;
-      font-size: 0.68rem;
-      color: var(--text-muted);
+      border-radius: 16px;
     }
 
-    .spec-mini strong {
-      font-size: 0.84rem;
-      color: var(--text);
+    .showcase-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.32);
+    }
+
+    .showcase-badge.sky {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .showcase-card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .showcase-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.93rem;
     }
 
     /* Sections */
@@ -600,7 +554,8 @@
         padding: 48px 0 60px;
       }
 
-      .steps-grid {
+      .steps-grid,
+      .showcase-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -633,6 +588,7 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#screens" data-i18n="navScreens">Screens</a>
         <a href="#how-it-works" data-i18n="navHow">How It Works</a>
         <a href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
       </nav>
@@ -697,62 +653,11 @@
           </div>
         </div>
 
-        <!-- Phone Mockup Placeholder -->
+        <!-- Real App Preview Frame -->
         <div class="phone-stage">
           <div class="phone-frame" aria-label="Vehicle Agent app preview">
             <div class="phone-screen">
-              <div class="phone-notch" aria-hidden="true"></div>
-
-              <div class="scan-viewport">
-                <span class="corner tl" aria-hidden="true"></span>
-                <span class="corner tr" aria-hidden="true"></span>
-                <span class="corner bl" aria-hidden="true"></span>
-                <span class="corner br" aria-hidden="true"></span>
-
-                <div class="scan-badge" data-i18n="mockBadge">AI FRAMING GRID ACTIVE</div>
-
-                <div class="car-preview" aria-hidden="true">
-                  <svg width="210" height="86" viewBox="0 0 220 90" fill="none">
-                    <path d="M22 58 L38 35 C43 28 52 24 64 24 L132 24 C146 24 158 30 168 39 L194 44 C202 46 206 51 206 58 L206 64 L188 64 M154 64 L68 64 M34 64 L18 64 L18 58 Z" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
-                    <path d="M58 38 L70 28 L128 28 L148 38 Z" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="1.6"/>
-                    <circle cx="51" cy="64" r="14" fill="#0f172a" stroke="#f97316" stroke-width="3"/>
-                    <circle cx="51" cy="64" r="5" fill="#38bdf8"/>
-                    <circle cx="171" cy="64" r="14" fill="#0f172a" stroke="#f97316" stroke-width="3"/>
-                    <circle cx="171" cy="64" r="5" fill="#38bdf8"/>
-                  </svg>
-                </div>
-
-                <div class="scan-line" aria-hidden="true"></div>
-              </div>
-
-              <div class="result-card">
-                <div class="result-head">
-                  <div>
-                    <p class="result-title">2024 Sportback GT</p>
-                    <span class="result-sub" data-i18n="mockSub">Detected via Gemini AI</span>
-                  </div>
-                  <span class="confidence-pill" data-i18n="mockMatch">98.4% Match</span>
-                </div>
-
-                <div class="spec-mini-grid">
-                  <div class="spec-mini">
-                    <small data-i18n="mockPowerLabel">Horsepower</small>
-                    <strong>340 HP</strong>
-                  </div>
-                  <div class="spec-mini">
-                    <small data-i18n="mockEngineLabel">Engine</small>
-                    <strong>2.0L Turbo I4</strong>
-                  </div>
-                  <div class="spec-mini">
-                    <small data-i18n="mockTransLabel">Transmission</small>
-                    <strong data-i18n="mockTransVal">8-Speed Auto</strong>
-                  </div>
-                  <div class="spec-mini">
-                    <small data-i18n="mockFuelLabel">Fuel Economy</small>
-                    <strong>6.8 L / 100km</strong>
-                  </div>
-                </div>
-              </div>
+              <img class="phone-shot" src="screen-scanner.jpg" alt="Vehicle Agent Scanner Screen" />
             </div>
           </div>
         </div>
@@ -829,6 +734,54 @@
       </div>
     </section>
 
+    <!-- App Showcase -->
+    <section id="screens" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="scrKicker">Inside the App</span>
+          <h2 data-i18n="scrTitle">Explore Every Screen of Vehicle Agent</h2>
+          <p data-i18n="scrDesc">
+            Real screenshots from the app — from instant AI scanning to your personal garage and smart rival discovery.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="showcase-phone">
+              <img src="screen-scanner.jpg" alt="Vehicle Agent Scanner screen" loading="lazy" />
+            </div>
+            <span class="showcase-badge" data-i18n="sc1Badge">Scanner</span>
+            <h3 data-i18n="sc1Title">Instant AI Vehicle Scan</h3>
+            <p data-i18n="sc1Desc">
+              Shoot with the camera or upload a photo to reveal make, model, production years, segment, and confidence level — then save to your garage or share in one tap.
+            </p>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-phone">
+              <img src="screen-garage.jpg" alt="Vehicle Agent My Garage screen" loading="lazy" />
+            </div>
+            <span class="showcase-badge sky" data-i18n="sc2Badge">My Garage</span>
+            <h3 data-i18n="sc2Title">Manage &amp; Compare Vehicles</h3>
+            <p data-i18n="sc2Desc">
+              Search your saved vehicles, filter by favorites or category (cars, motorcycles, and more), and launch side-by-side comparisons with the Compare button.
+            </p>
+          </article>
+
+          <article class="showcase-card">
+            <div class="showcase-phone">
+              <img src="screen-explore.jpg" alt="Vehicle Agent Explore recommendations screen" loading="lazy" />
+            </div>
+            <span class="showcase-badge" data-i18n="sc3Badge">Explore</span>
+            <h3 data-i18n="sc3Title">Garage-Based Recommendations</h3>
+            <p data-i18n="sc3Desc">
+              Discover personalized rival models and segments tailored to vehicles in your garage, complete with HP, drivetrain, and full technical spec inspection.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- How It Works -->
     <section id="how-it-works" class="section steps-wrap">
       <div class="container">
@@ -885,6 +838,7 @@
         en: {
           pageTitle: "Vehicle Agent — Intelligent Vehicle Spec Assistant",
           navFeatures: "Features",
+          navScreens: "Screens",
           navHow: "How It Works",
           navPrivacy: "Privacy Policy",
           heroTagline: "Intelligent Vehicle Spec Assistant",
@@ -899,14 +853,6 @@
           stat2Sub: "No account or cloud tracking",
           stat3Title: "Head-to-Head",
           stat3Sub: "Compare vehicles side-by-side",
-          mockBadge: "AI FRAMING GRID ACTIVE",
-          mockSub: "Detected via Gemini AI",
-          mockMatch: "98.4% Match",
-          mockPowerLabel: "Horsepower",
-          mockEngineLabel: "Engine",
-          mockTransLabel: "Transmission",
-          mockTransVal: "8-Speed Auto",
-          mockFuelLabel: "Fuel Economy",
           featKicker: "Built for Car Enthusiasts & Buyers",
           featTitle: "Everything You Need in One Scan",
           featDesc: "From instant visual recognition to deep technical sheets, Vehicle Agent turns your phone into an intelligent automotive analyst.",
@@ -918,6 +864,18 @@
           f3Desc: "Save, organize, and revisit your scanned vehicles locally on your device — no sign-up or external tracking required.",
           f4Title: "Compare Vehicles Side-by-Side",
           f4Desc: "Put vehicles head-to-head to compare horsepower, engine specs, transmission, and fuel economy in a single view.",
+          scrKicker: "Inside the App",
+          scrTitle: "Explore Every Screen of Vehicle Agent",
+          scrDesc: "Real screenshots from the app — from instant AI scanning to your personal garage and smart rival discovery.",
+          sc1Badge: "Scanner",
+          sc1Title: "Instant AI Vehicle Scan",
+          sc1Desc: "Shoot with the camera or upload a photo to reveal make, model, production years, segment, and confidence level — then save to your garage or share in one tap.",
+          sc2Badge: "My Garage",
+          sc2Title: "Manage & Compare Vehicles",
+          sc2Desc: "Search your saved vehicles, filter by favorites or category (cars, motorcycles, and more), and launch side-by-side comparisons with the Compare button.",
+          sc3Badge: "Explore",
+          sc3Title: "Garage-Based Recommendations",
+          sc3Desc: "Discover personalized rival models and segments tailored to vehicles in your garage, complete with HP, drivetrain, and full technical spec inspection.",
           howKicker: "Simple 3-Step Workflow",
           howTitle: "How It Works",
           howDesc: "Zero clutter, no complex forms — identify any vehicle in just three steps.",
@@ -933,6 +891,7 @@
         tr: {
           pageTitle: "Vehicle Agent — Cebindeki Akıllı Araç Analisti",
           navFeatures: "Özellikler",
+          navScreens: "Ekranlar",
           navHow: "Nasıl Çalışır",
           navPrivacy: "Gizlilik Politikası",
           heroTagline: "Cebindeki Akıllı Araç Analisti",
@@ -947,14 +906,6 @@
           stat2Sub: "Üyelik veya bulut takibi yok",
           stat3Title: "Birebir Kıyasla",
           stat3Sub: "Araçları yan yana karşılaştır",
-          mockBadge: "YAPAY ZEKA IZGARASI AKTİF",
-          mockSub: "Gemini AI ile tespit edildi",
-          mockMatch: "%98.4 Eşleşme",
-          mockPowerLabel: "Beygir Gücü",
-          mockEngineLabel: "Motor",
-          mockTransLabel: "Şanzıman",
-          mockTransVal: "8 İleri Otomatik",
-          mockFuelLabel: "Yakıt Tüketimi",
           featKicker: "Otomobil Tutkunları ve Alıcılar İçin",
           featTitle: "Tek Taramada İhtiyacın Olan Her Şey",
           featDesc: "Anlık görsel tanımadan detaylı teknik kartlara kadar Vehicle Agent, telefonunu akıllı bir araç analistine dönüştürür.",
@@ -966,6 +917,18 @@
           f3Desc: "Taradığın araçları tamamen cihazının yerel hafızasında kaydet ve yönet — hesap açma veya dış takip yok.",
           f4Title: "Araçları Birebir Karşılaştır",
           f4Desc: "İki aracı yan yana getir; beygir gücü, motor yapısı, şanzıman ve yakıt tüketimi farklarını tek ekranda netleştir.",
+          scrKicker: "Uygulama İçinden",
+          scrTitle: "Vehicle Agent Ekranlarını Yakından İncele",
+          scrDesc: "Anlık yapay zeka taramasından kişisel garajına ve akıllı rakip keşfine kadar gerçek uygulama ekranları.",
+          sc1Badge: "Tarayıcı",
+          sc1Title: "Anlık Yapay Zeka Taraması",
+          sc1Desc: "Kamerayla çekin veya galeriden fotoğraf yükleyin; marka, model, üretim yılları, segment ve eşleşme güvenini anında görün, tek dokunuşla garaja kaydedin ya da paylaşın.",
+          sc2Badge: "Garajım",
+          sc2Title: "Garajını Yönet ve Karşılaştır",
+          sc2Desc: "Kaydedilen araçlarda arama yapın, favorilere veya kategoriye (otomobil, motosiklet vb.) göre filtreleyin ve Compare butonuyla araçları birebir kıyaslayın.",
+          sc3Badge: "Keşfet",
+          sc3Title: "Garaja Özel Rakip Önerileri",
+          sc3Desc: "Garajınızdaki araçlara göre kişiselleştirilmiş rakip ve segment önerilerini keşfedin; beygir gücü, çekiş sistemi ve teknik detayları inceleyin.",
           howKicker: "3 Adımda Hızlı Kullanım",
           howTitle: "Nasıl Çalışır?",
           howDesc: "Karmaşık formlar yok — herhangi bir aracı üç basit adımda analiz et.",
